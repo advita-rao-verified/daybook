@@ -142,7 +142,10 @@ struct ExpandedTaskPanel: View {
 
                     HStack(spacing: 16) {
                         Button {
-                            GmailShare.share(task: task)
+                            GmailShare.share(
+                                task: task,
+                                tagName: tagLabel
+                            )
                         } label: {
                             Image(systemName: "envelope")
                                 .font(.system(size: 17))
