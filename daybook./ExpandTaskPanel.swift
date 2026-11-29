@@ -137,14 +137,28 @@ struct ExpandedTaskPanel: View {
                         }
                     }
 
+                    
                     Spacer()
 
-                    Button(action: edit) {
-                        Image(systemName: "pencil")
-                            .font(.system(size: 17))
+                    HStack(spacing: 16) {
+                        Button {
+                            GmailShare.share(task: task)
+                        } label: {
+                            Image(systemName: "envelope")
+                                .font(.system(size: 17))
+                                .foregroundStyle(Noir.accent)
+                        }
+                        .buttonStyle(.plain)
+                        .help("Share via Gmail")
+
+                        Button(action: edit) {
+                            Image(systemName: "pencil")
+                                .font(.system(size: 17))
+                        }
+                        .buttonStyle(.plain)
+                        .help("Edit task")
                     }
-                    .buttonStyle(.plain)
-                    .help("Edit repeating series")
+
                 }
 
                 // MARK: - Subtask Progress
