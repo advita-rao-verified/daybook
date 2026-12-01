@@ -19,6 +19,7 @@ struct ExpandedTaskPanel: View {
     let edit: () -> Void
 
     @State private var newSubtask = ""
+    @State private var showPasteInstructions = false
 
     // MARK: - Current Task
 
@@ -147,27 +148,28 @@ struct ExpandedTaskPanel: View {
 
                     Spacer()
 
+                    
                     // MARK: - Sharing and Editing
 
                     HStack(spacing: 16) {
 
-                        // Gmail Button
+                        // MARK: - Gmail Button
 
-                        
                         Button {
                             let copied = TaskImageExporter.copyToClipboard(
                                 task: task,
                                 tagName: tagLabel
                             )
 
-                            GmailShare.share(
-                                task: task,
-                                tagName: tagLabel
-                            )
-
                             if copied {
-                                print("Task card ready to paste into Gmail!")
+                                showPasteInstructions = true
+                            } else {
+                                GmailShare.share(
+                                    task: task,
+                                    tagName: tagLabel
+                                )
                             }
+
                         } label: {
                             Image(systemName: "envelope")
                                 .font(.system(size: 17))
@@ -176,7 +178,7 @@ struct ExpandedTaskPanel: View {
                         .buttonStyle(.plain)
                         .help("Copy task card and open Gmail")
 
-                        // PNG Export Button
+                        // MARK: - PNG Export Button
 
                         Button {
                             TaskImageExporter.export(
@@ -191,7 +193,7 @@ struct ExpandedTaskPanel: View {
                         .buttonStyle(.plain)
                         .help("Export task as PNG")
 
-                        // Edit Button
+                        // MARK: - Edit Button
 
                         Button(action: edit) {
                             Image(systemName: "pencil")
@@ -201,6 +203,7 @@ struct ExpandedTaskPanel: View {
                         .help("Edit task")
                     }
                 }
+
 
                 // MARK: - Subtask Progress
 
