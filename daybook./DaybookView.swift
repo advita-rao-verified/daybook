@@ -10,19 +10,34 @@ import SwiftUI
 
 struct DaybookView: View {
 
+    // MARK: - Stores
+
     @StateObject private var store = TaskStore()
     @StateObject private var tagStore = TagStore()
+    @StateObject private var unscheduledStore = UnscheduledTaskStore()
+
+    // MARK: - Calendar State
 
     @State private var selectedDate = Date()
     @State private var mode: CalendarMode = .week
+
     @State private var editorRequest: EditorRequest?
     @State private var editingOccurrenceDate: Date?
+
+    // MARK: - Navigation
 
     @State private var selectedSection: DaybookSection = .calendar
     @State private var sidebarExpanded = true
 
+    // MARK: - Unscheduled Tasks
+
+    @State private var showUnscheduledPanel = false
+
+    // MARK: - Visible Days
+
     private var visibleDays: [Date] {
         switch mode {
+
         case .day:
             return [selectedDate]
 
@@ -42,6 +57,8 @@ struct DaybookView: View {
         }
     }
 
+    // MARK: - Main View
+
     var body: some View {
         HStack(spacing: 0) {
 
@@ -53,13 +70,16 @@ struct DaybookView: View {
             Group {
                 if selectedSection == .calendar {
                     calendarContent
+
                 } else if selectedSection == .tags {
                     TagsView(store: tagStore)
+
                 } else if selectedSection == .insights {
                     InsightsView(
                         store: store,
                         tagStore: tagStore
                     )
+
                 } else {
                     placeholderContent
                 }
@@ -71,6 +91,9 @@ struct DaybookView: View {
         }
         .background(Noir.background)
         .foregroundStyle(Noir.pale)
+
+        // MARK: - Task Editor
+
         .sheet(item: $editorRequest) { request in
             TaskEditor(
                 tagStore: tagStore,
@@ -78,14 +101,21 @@ struct DaybookView: View {
                 task: request.task,
                 initialDate: selectedDate,
                 occurrenceDate: request.task?.occurrenceDate,
+
                 save: { updated in
                     store.save(updated)
                     closeEditor()
                 },
+
                 delete: { task in
-                    store.delete(task)
+                    if task.isParentTask {
+                        store.deleteParent(task)
+                    } else {
+                        store.delete(task)
+                    }
                     closeEditor()
                 },
+
                 deleteOccurrence: { task, date in
                     guard let original = store.tasks.first(
                         where: { $0.id == task.id }
@@ -99,6 +129,7 @@ struct DaybookView: View {
                     store.deleteOccurrence(occurrence)
                     closeEditor()
                 },
+
                 cancel: {
                     closeEditor()
                 }
@@ -109,33 +140,59 @@ struct DaybookView: View {
     // MARK: - Calendar Content
 
     private var calendarContent: some View {
-        VStack(spacing: 0) {
+        ZStack(alignment: .topTrailing) {
 
-            header
+            // Original calendar
+            VStack(spacing: 0) {
 
-            Rectangle()
-                .fill(Noir.grid)
-                .frame(height: 1)
+                header
 
-            if mode == .month {
-                MonthCalendar(
-                    date: selectedDate,
-                    store: store,
-                    selectDay: { day in
-                        selectedDate = day
-                        mode = .day
-                    },
-                    selectTask: openEditor
-                )
-            } else {
-                CalendarTimeline(
-                    days: visibleDays,
-                    store: store,
-                    tagStore: tagStore,
-                    edit: openEditor
-                )
+                Rectangle()
+                    .fill(Noir.grid)
+                    .frame(height: 1)
+
+                if mode == .month {
+                    MonthCalendar(
+                        date: selectedDate,
+                        store: store,
+                        selectDay: { day in
+                            selectedDate = day
+                            mode = .day
+                        },
+                        selectTask: openEditor
+                    )
+
+                } else {
+                    CalendarTimeline(
+                        days: visibleDays,
+                        store: store,
+                        tagStore: tagStore,
+                        edit: openEditor
+                    )
+                }
+            }
+
+            // Floating unscheduled tasks panel
+            if showUnscheduledPanel {
+                UnscheduledFloatingPanel(
+                    isPresented: $showUnscheduledPanel
+                ) {
+                    UnscheduledTasksView(
+                        store: unscheduledStore,
+                        tagStore: tagStore,
+                        selectedDate: selectedDate
+                    )
+                }
+                .padding(.top, 115)
+                .padding(.trailing, 24)
+                .zIndex(10)
+                .transition(.opacity.combined(with: .scale(scale: 0.96)))
             }
         }
+        .animation(
+            .easeInOut(duration: 0.18),
+            value: showUnscheduledPanel
+        )
     }
 
     // MARK: - Placeholder Pages
@@ -182,6 +239,45 @@ struct DaybookView: View {
 
                 Spacer()
 
+                // MARK: - Unscheduled Button
+
+                Button {
+                    showUnscheduledPanel.toggle()
+                } label: {
+                    HStack(spacing: 8) {
+
+                        Image(
+                            systemName: "square.stack.3d.up"
+                        )
+                        .font(.system(size: 13))
+
+                        Text("unscheduled")
+                            .font(.system(
+                                size: 12,
+                                weight: .medium
+                            ))
+                    }
+                    .foregroundStyle(
+                        showUnscheduledPanel
+                            ? Color(hex: "#FFF1F3")
+                            : Noir.pale
+                    )
+                    .padding(.horizontal, 13)
+                    .frame(height: 39)
+                    .background(
+                        showUnscheduledPanel
+                            ? Color(hex: "#74394D")
+                            : Noir.field
+                    )
+                    .clipShape(
+                        RoundedRectangle(cornerRadius: 9)
+                    )
+                }
+                .buttonStyle(.plain)
+                .help("open unscheduled tasks")
+
+                // MARK: - Today
+
                 Button("Today") {
                     selectedDate = Date()
                 }
@@ -190,6 +286,8 @@ struct DaybookView: View {
                 .background(Noir.field)
                 .cornerRadius(9)
 
+                // MARK: - Previous
+
                 Button {
                     navigate(-1)
                 } label: {
@@ -197,12 +295,16 @@ struct DaybookView: View {
                 }
                 .buttonStyle(.plain)
 
+                // MARK: - Next
+
                 Button {
                     navigate(1)
                 } label: {
                     Image(systemName: "chevron.right")
                 }
                 .buttonStyle(.plain)
+
+                // MARK: - Calendar Mode
 
                 Picker("", selection: $mode) {
                     ForEach(
@@ -217,6 +319,8 @@ struct DaybookView: View {
                 .labelsHidden()
                 .frame(width: 295)
 
+                // MARK: - Add Scheduled Task
+
                 Button {
                     editingOccurrenceDate = nil
                     editorRequest = EditorRequest(task: nil)
@@ -229,7 +333,10 @@ struct DaybookView: View {
                 .buttonStyle(.plain)
             }
 
+            // MARK: - Month Title
+
             HStack {
+
                 Text(
                     selectedDate.formatted("MMMM yyyy")
                 )

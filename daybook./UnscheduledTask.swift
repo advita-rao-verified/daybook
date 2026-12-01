@@ -1,8 +1,8 @@
 //
-//  UnscheduleTaskStore.swift
+//  UnscheduledTask.swift
 //  daybook.
 //
-//  Created by Advita Rao on 11/29/26.
+//  Created by Advita Rao on 11/30/26.
 //
 
 
@@ -10,35 +10,19 @@ import Foundation
 
 struct UnscheduledTask: Identifiable, Codable, Equatable {
 
-    // MARK: - Identity
-
     var id: UUID
-
-    // MARK: - Task Information
-
     var title: String
     var notes: String
 
-    // MARK: - Organization
-
-    // nil = general backlog
-    // date = daily unscheduled task
+    // nil means the task is in the backlog
     var assignedDate: Date?
 
-    // Connects to Daybook's existing tag system
     var tagID: UUID?
     var subtagID: UUID?
 
-    // MARK: - Completion
-
     var isCompleted: Bool
     var completedAt: Date?
-
-    // MARK: - Metadata
-
     var createdAt: Date
-
-    // MARK: - Initializer
 
     init(
         id: UUID = UUID(),
@@ -61,8 +45,6 @@ struct UnscheduledTask: Identifiable, Codable, Equatable {
         self.completedAt = completedAt
         self.createdAt = createdAt
     }
-
-    // MARK: - Helpers
 
     var isInBacklog: Bool {
         assignedDate == nil
