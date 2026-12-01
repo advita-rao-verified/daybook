@@ -9,6 +9,7 @@
 import SwiftUI
 
 struct ExpandedTaskPanel: View {
+
     let taskID: UUID
     let occurrenceDate: Date?
 
@@ -75,9 +76,15 @@ struct ExpandedTaskPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
+
             if let task {
+
+                // MARK: - Task Header
+
                 HStack(alignment: .top) {
+
                     VStack(alignment: .leading, spacing: 6) {
+
                         Text(task.title)
                             .font(.system(
                                 size: 22,
@@ -102,6 +109,7 @@ struct ExpandedTaskPanel: View {
 
                         if let label = tagLabel {
                             HStack(spacing: 8) {
+
                                 Circle()
                                     .fill(tagColor)
                                     .frame(width: 10, height: 10)
@@ -137,10 +145,14 @@ struct ExpandedTaskPanel: View {
                         }
                     }
 
-                    
                     Spacer()
 
+                    // MARK: - Sharing and Editing
+
                     HStack(spacing: 16) {
+
+                        // Gmail Button
+
                         Button {
                             GmailShare.share(
                                 task: task,
@@ -154,6 +166,23 @@ struct ExpandedTaskPanel: View {
                         .buttonStyle(.plain)
                         .help("Share via Gmail")
 
+                        // PNG Export Button
+
+                        Button {
+                            TaskImageExporter.export(
+                                task: task,
+                                tagName: tagLabel
+                            )
+                        } label: {
+                            Image(systemName: "photo.badge.arrow.down")
+                                .font(.system(size: 17))
+                                .foregroundStyle(Noir.accent)
+                        }
+                        .buttonStyle(.plain)
+                        .help("Export task as PNG")
+
+                        // Edit Button
+
                         Button(action: edit) {
                             Image(systemName: "pencil")
                                 .font(.system(size: 17))
@@ -161,12 +190,12 @@ struct ExpandedTaskPanel: View {
                         .buttonStyle(.plain)
                         .help("Edit task")
                     }
-
                 }
 
                 // MARK: - Subtask Progress
 
                 if !task.subtasks.isEmpty {
+
                     ProgressView(value: task.progress)
                         .tint(task.color)
 
@@ -182,8 +211,12 @@ struct ExpandedTaskPanel: View {
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 13) {
+
                         ForEach(task.subtasks) { subtask in
                             HStack(spacing: 10) {
+
+                                // Complete / Uncomplete Subtask
+
                                 Button {
                                     store.toggle(
                                         taskID: taskID,
@@ -200,10 +233,14 @@ struct ExpandedTaskPanel: View {
                                 }
                                 .buttonStyle(.plain)
 
+                                // Subtask Title
+
                                 Text(subtask.title)
                                     .strikethrough(subtask.isDone)
 
                                 Spacer()
+
+                                // Delete Subtask
 
                                 Button {
                                     store.removeSubtask(
@@ -225,6 +262,7 @@ struct ExpandedTaskPanel: View {
                 // MARK: - Add Subtask
 
                 HStack {
+
                     TextField(
                         "Add a subtask...",
                         text: $newSubtask
