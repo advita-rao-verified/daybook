@@ -6,8 +6,13 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		8FA8E7BC30BE61360087EB4F /* UnscheduledTaskView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FA8E7BB30BE612E0087EB4F /* UnscheduledTaskView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		8F8409843091A451001566A9 /* daybook..app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = daybook..app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8FA8E7BB30BE612E0087EB4F /* UnscheduledTaskView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnscheduledTaskView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -31,6 +36,7 @@
 			isa = PBXGroup;
 			children = (
 				8F8409863091A451001566A9 /* daybook. */,
+				8FA8E7BB30BE612E0087EB4F /* UnscheduledTaskView.swift */,
 				8F8409853091A451001566A9 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -110,6 +116,7 @@
 		8F8409803091A451001566A9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				8FA8E7BC30BE61360087EB4F /* UnscheduledTaskView.swift in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */
