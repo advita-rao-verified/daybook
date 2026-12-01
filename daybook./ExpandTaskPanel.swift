@@ -297,6 +297,20 @@ struct ExpandedTaskPanel: View {
         .frame(width: 450)
         .background(Color(hex: "#29191F"))
         .foregroundStyle(Noir.pale)
+        .alert("task card copied!", isPresented: $showPasteInstructions) {
+            Button("open gmail") {
+                if let task {
+                    GmailShare.share(
+                        task: task,
+                        tagName: tagLabel
+                    )
+                }
+            }
+
+            Button("cancel", role: .cancel) { }
+        } message: {
+            Text("your task card is copied! once Gmail opens, click inside the email and press ⌘ + V to paste it.")
+        }
     }
 
     // MARK: - Add Subtask
