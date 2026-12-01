@@ -153,18 +153,28 @@ struct ExpandedTaskPanel: View {
 
                         // Gmail Button
 
+                        
                         Button {
+                            let copied = TaskImageExporter.copyToClipboard(
+                                task: task,
+                                tagName: tagLabel
+                            )
+
                             GmailShare.share(
                                 task: task,
                                 tagName: tagLabel
                             )
+
+                            if copied {
+                                print("Task card ready to paste into Gmail!")
+                            }
                         } label: {
                             Image(systemName: "envelope")
                                 .font(.system(size: 17))
                                 .foregroundStyle(Noir.accent)
                         }
                         .buttonStyle(.plain)
-                        .help("Share via Gmail")
+                        .help("Copy task card and open Gmail")
 
                         // PNG Export Button
 
