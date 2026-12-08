@@ -10,6 +10,9 @@ import SwiftUI
 
 struct DashboardView: View {
     var userName: String = "user"
+    @State private var weather: CurrentWeather?
+    @State private var weatherError: String?
+    @State private var isLoadingWeather = false
 
     var body: some View {
         ScrollView {
@@ -40,11 +43,21 @@ struct DashboardView: View {
                             .font(.system(size: 12))
                             .foregroundStyle(Color(hex: "#E5BFC7"))
 
-                        Text("--°")
+                        Text(
+                            weather.map {
+                                "\(Int($0.temperature.rounded()))°"
+                            } ?? "--°"
+                        )
                             .font(.system(size: 64, weight: .light))
                             .foregroundStyle(.white)
 
-                        Text("weather will appear here")
+                        Text(
+                            isLoadingWeather
+                                ? "loading weather..."
+                                : weatherError ?? (weather == nil ? "weather unavailable" : "current conditions")
+                        )
+                    
+                        
                             .font(.system(size: 14))
                             .foregroundStyle(Color(hex: "#F0CBD3"))
                     }
@@ -84,6 +97,30 @@ struct DashboardView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(Color(hex: "#160D11"))
+        .task {
+            await loadWeather()
+        }
+    }
+    @MainActor
+    private func loadWeather() async {
+        isLoadingWeather = true
+        weatherError = nil
+
+        defer {
+            isLoadingWeather = false
+        }
+
+        do {
+            // Temporary development coordinates for San Francisco.
+            // We'll replace these with the user's location next.
+            weather = try await WeatherService.fetchWeather(
+                latitude: 37.7749,
+                longitude: -122.4194
+            )
+        } catch {
+            weatherError = "couldn't load weather"
+            print("Weather error: \(error)")
+        }
     }
 }
 
