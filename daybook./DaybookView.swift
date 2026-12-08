@@ -68,7 +68,10 @@ struct DaybookView: View {
             )
 
             Group {
-                if selectedSection == .calendar {
+                if selectedSection == .dashboard {
+                    DashboardView(userName: "advita")
+
+                } else if selectedSection == .calendar {
                     calendarContent
 
                 } else if selectedSection == .tags {

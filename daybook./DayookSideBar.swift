@@ -14,12 +14,15 @@ enum DaybookSection: String, CaseIterable, Identifiable {
     case insights = "Insights"
     case customization = "Customization"
     case settings = "Settings"
+    case dashboard
 
     var id: String { rawValue }
 
     var icon: String {
         switch self {
         case .calendar: return "calendar"
+        case .dashboard:
+            return "square.grid.2x2.fill"
         case .tags: return "tag"
         case .insights: return "chart.bar.xaxis"
         case .customization: return "paintpalette"
