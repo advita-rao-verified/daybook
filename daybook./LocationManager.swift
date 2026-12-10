@@ -41,8 +41,13 @@ final class LocationManager: NSObject, ObservableObject {
         case .notDetermined:
             manager.requestWhenInUseAuthorization()
 
-        case .authorizedAlways, .authorizedWhenInUse:
+        case .authorizedAlways:
             manager.requestLocation()
+
+        #if os(iOS)
+        case .authorizedWhenInUse:
+            manager.requestLocation()
+        #endif
 
         case .denied, .restricted:
             errorMessage = "location access is unavailable. enable it in system settings."
@@ -65,10 +70,15 @@ extension LocationManager: CLLocationManagerDelegate {
         Task { @MainActor in
             authorizationStatus = status
 
-            if status == .authorizedAlways ||
-               status == .authorizedWhenInUse {
+            if status == .authorizedAlways {
                 self.manager.requestLocation()
             }
+
+            #if os(iOS)
+            else if status == .authorizedWhenInUse {
+                self.manager.requestLocation()
+            }
+            #endif
         }
     }
 
@@ -94,3 +104,4 @@ extension LocationManager: CLLocationManagerDelegate {
         }
     }
 }
+
