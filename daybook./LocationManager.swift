@@ -70,15 +70,16 @@ extension LocationManager: CLLocationManagerDelegate {
         Task { @MainActor in
             authorizationStatus = status
 
-            if status == .authorizedAlways {
-                self.manager.requestLocation()
-            }
-
-            #if os(iOS)
-            else if status == .authorizedWhenInUse {
-                self.manager.requestLocation()
-            }
-            #endif
+#if os(macOS)
+if status == .authorizedAlways {
+    self.manager.requestLocation()
+}
+#else
+if status == .authorizedAlways ||
+   status == .authorizedWhenInUse {
+    self.manager.requestLocation()
+}
+#endif
         }
     }
 
