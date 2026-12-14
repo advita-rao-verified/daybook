@@ -8,6 +8,7 @@
 
 
 
+
 import SwiftUI
 
 struct TaskEditor: View {
@@ -24,7 +25,11 @@ struct TaskEditor: View {
     let deleteOccurrence: (CalendarTask, Date) -> Void
     let cancel: () -> Void
 
+    // MARK: - Task State
+
     @State private var title = ""
+    @State private var taskType: CalendarTaskType = .planning
+
     @State private var start = Date()
     @State private var end = Date()
     @State private var colorHex = "#963F4D"
@@ -105,9 +110,9 @@ struct TaskEditor: View {
 
             ScrollView(.vertical) {
                 VStack(alignment: .leading, spacing: 20) {
-
                     editorHeader
                     nameField
+                    taskTypeSection
                     dateFields
                     repeatSection
                     parentTaskSection
@@ -187,10 +192,7 @@ struct TaskEditor: View {
         HStack {
             VStack(alignment: .leading, spacing: 5) {
                 Text(task == nil ? "New Task" : "Edit Task")
-                    .font(.system(
-                        size: 25,
-                        weight: .semibold
-                    ))
+                    .font(.system(size: 25, weight: .semibold))
 
                 Text("Make time for what matters.")
                     .font(.system(size: 12))
@@ -222,6 +224,85 @@ struct TaskEditor: View {
             .cornerRadius(9)
         }
     }
+
+    // MARK: - Planning / Mark Selector
+
+    private var taskTypeSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            sectionLabel("TASK TYPE")
+
+            HStack(spacing: 10) {
+                taskTypeButton(
+                    .planning,
+                    icon: "calendar",
+                    subtitle: "Something I'm planning to do"
+                )
+
+                taskTypeButton(
+                    .mark,
+                    icon: "bookmark.fill",
+                    subtitle: "An important date or event"
+                )
+            }
+        }
+    }
+
+    private func taskTypeButton(
+        _ type: CalendarTaskType,
+        icon: String,
+        subtitle: String
+    ) -> some View {
+
+        let selected = taskType == type
+
+        return Button {
+            taskType = type
+        } label: {
+            VStack(alignment: .leading, spacing: 9) {
+                HStack(spacing: 8) {
+                    Image(systemName: icon)
+                        .font(.system(size: 13))
+
+                    Text(type.rawValue)
+                        .font(.system(
+                            size: 14,
+                            weight: selected ? .bold : .medium
+                        ))
+
+                    Spacer()
+
+                    if selected {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.system(size: 13))
+                    }
+                }
+
+                Text(subtitle)
+                    .font(.system(size: 10))
+                    .foregroundStyle(Noir.muted)
+            }
+            .foregroundStyle(selected ? Noir.pale : Noir.muted)
+            .padding(13)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                selected
+                    ? Noir.accent.opacity(0.16)
+                    : Noir.field
+            )
+            .clipShape(
+                RoundedRectangle(cornerRadius: 11)
+            )
+            .overlay {
+                RoundedRectangle(cornerRadius: 11)
+                    .stroke(
+                        selected ? Noir.accent : Noir.grid,
+                        lineWidth: selected ? 1.5 : 1
+                    )
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
 
     // MARK: - Dates
 
@@ -261,10 +342,7 @@ struct TaskEditor: View {
             Toggle(isOn: $repeatsWeekly) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Repeat weekly")
-                        .font(.system(
-                            size: 14,
-                            weight: .medium
-                        ))
+                        .font(.system(size: 14, weight: .medium))
 
                     Text("Automatically repeat on selected days")
                         .font(.system(size: 11))
@@ -284,15 +362,9 @@ struct TaskEditor: View {
                     sectionLabel("REPEAT ON")
 
                     HStack(spacing: 8) {
-                        ForEach(
-                            0..<weekdays.count,
-                            id: \.self
-                        ) { index in
-
+                        ForEach(0..<weekdays.count, id: \.self) { index in
                             let weekday = weekdays[index]
-                            let selected = repeatDays.contains(
-                                weekday.number
-                            )
+                            let selected = repeatDays.contains(weekday.number)
 
                             Button {
                                 if selected {
@@ -302,16 +374,11 @@ struct TaskEditor: View {
                                 }
                             } label: {
                                 Text(weekday.name)
-                                    .font(.system(
-                                        size: 13,
-                                        weight: .semibold
-                                    ))
+                                    .font(.system(size: 13, weight: .semibold))
                                     .frame(maxWidth: .infinity)
                                     .frame(height: 38)
                                     .background(
-                                        selected
-                                        ? Noir.accent
-                                        : Noir.field
+                                        selected ? Noir.accent : Noir.field
                                     )
                                     .foregroundStyle(Noir.pale)
                                     .clipShape(Circle())
@@ -363,8 +430,7 @@ struct TaskEditor: View {
             return "Repeats Monday through Friday"
         }
 
-        if repeatDays.count == 1,
-           let day = repeatDays.first {
+        if repeatDays.count == 1, let day = repeatDays.first {
             return "Repeats every \(weekdayName(day))"
         }
 
@@ -406,16 +472,11 @@ struct TaskEditor: View {
             Toggle(isOn: $isParentTask) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Parent calendar block")
-                        .font(.system(
-                            size: 14,
-                            weight: .medium
-                        ))
+                        .font(.system(size: 14, weight: .medium))
 
-                    Text(
-                        "A larger event that contains smaller scheduled events."
-                    )
-                    .font(.system(size: 11))
-                    .foregroundStyle(Noir.muted)
+                    Text("A larger event that contains smaller scheduled events.")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Noir.muted)
                 }
             }
             .toggleStyle(.switch)
@@ -430,7 +491,6 @@ struct TaskEditor: View {
             )
 
             if !isParentTask && !repeatsWeekly {
-
                 VStack(alignment: .leading, spacing: 8) {
                     sectionLabel("BELONGS TO")
 
@@ -508,9 +568,7 @@ struct TaskEditor: View {
         }
         .padding(14)
         .background(Noir.field.opacity(0.45))
-        .clipShape(
-            RoundedRectangle(cornerRadius: 12)
-        )
+        .clipShape(RoundedRectangle(cornerRadius: 12))
         .onChange(of: repeatsWeekly) { _, repeats in
             if repeats {
                 isParentTask = false
@@ -598,6 +656,7 @@ struct TaskEditor: View {
 
             if let tag = selectedTag {
                 VStack(alignment: .leading, spacing: 10) {
+
                     HStack {
                         sectionLabel("TAG PALETTE")
 
@@ -613,37 +672,32 @@ struct TaskEditor: View {
                             tag.palette.colors,
                             id: \.self
                         ) { hex in
+
                             Button {
                                 colorHex = hex
                             } label: {
                                 RoundedRectangle(cornerRadius: 8)
                                     .fill(Color(hex: hex))
-                                    .frame(
-                                        maxWidth: .infinity
-                                    )
+                                    .frame(maxWidth: .infinity)
                                     .frame(height: 42)
                                     .overlay {
                                         if colorHex == hex {
-                                            Image(
-                                                systemName: "checkmark"
-                                            )
-                                            .font(.system(
-                                                size: 14,
-                                                weight: .bold
-                                            ))
-                                            .foregroundStyle(.white)
+                                            Image(systemName: "checkmark")
+                                                .font(.system(
+                                                    size: 14,
+                                                    weight: .bold
+                                                ))
+                                                .foregroundStyle(.white)
                                         }
                                     }
                                     .overlay {
-                                        RoundedRectangle(
-                                            cornerRadius: 8
-                                        )
-                                        .stroke(
-                                            colorHex == hex
-                                            ? Color.white
-                                            : Color.clear,
-                                            lineWidth: 2
-                                        )
+                                        RoundedRectangle(cornerRadius: 8)
+                                            .stroke(
+                                                colorHex == hex
+                                                    ? Color.white
+                                                    : Color.clear,
+                                                lineWidth: 2
+                                            )
                                     }
                             }
                             .buttonStyle(.plain)
@@ -702,10 +756,11 @@ struct TaskEditor: View {
         }
     }
 
-    // MARK: - Colors
+    // MARK: - Task Colors
 
     private var colorPicker: some View {
         VStack(alignment: .leading, spacing: 12) {
+
             HStack {
                 sectionLabel("TASK COLOR")
 
@@ -725,6 +780,7 @@ struct TaskEditor: View {
                 spacing: 12
             ) {
                 ForEach(TaskPalette.colors) { shade in
+
                     Button {
                         colorHex = shade.hex
                     } label: {
@@ -733,18 +789,16 @@ struct TaskEditor: View {
                             .frame(height: 43)
                             .overlay {
                                 if colorHex == shade.hex {
-                                    Image(
-                                        systemName: "checkmark"
-                                    )
-                                    .foregroundStyle(.white)
+                                    Image(systemName: "checkmark")
+                                        .foregroundStyle(.white)
                                 }
                             }
                             .overlay {
                                 RoundedRectangle(cornerRadius: 8)
                                     .stroke(
                                         colorHex == shade.hex
-                                        ? Color.white
-                                        : Color.clear,
+                                            ? Color.white
+                                            : Color.clear,
                                         lineWidth: 2
                                     )
                             }
@@ -773,8 +827,8 @@ struct TaskEditor: View {
                     } label: {
                         Image(
                             systemName: subtask.isDone
-                            ? "checkmark.square.fill"
-                            : "square"
+                                ? "checkmark.square.fill"
+                                : "square"
                         )
                         .foregroundStyle(Noir.accent)
                     }
@@ -798,15 +852,12 @@ struct TaskEditor: View {
             }
 
             HStack {
-                TextField(
-                    "Add a subtask...",
-                    text: $newSubtask
-                )
-                .textFieldStyle(.plain)
-                .padding(11)
-                .background(Noir.field)
-                .cornerRadius(8)
-                .onSubmit(addSubtask)
+                TextField("Add a subtask...", text: $newSubtask)
+                    .textFieldStyle(.plain)
+                    .padding(11)
+                    .background(Noir.field)
+                    .cornerRadius(8)
+                    .onSubmit(addSubtask)
 
                 Button(action: addSubtask) {
                     Image(systemName: "plus")
@@ -835,7 +886,6 @@ struct TaskEditor: View {
 
     private var editorFooter: some View {
         HStack(spacing: 16) {
-
             if let task {
                 Button(role: .destructive) {
                     if task.repeatsWeekly {
@@ -844,10 +894,7 @@ struct TaskEditor: View {
                         confirmDelete = true
                     }
                 } label: {
-                    Label(
-                        "Delete Task",
-                        systemImage: "trash"
-                    )
+                    Label("Delete Task", systemImage: "trash")
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(Noir.accent)
@@ -860,10 +907,7 @@ struct TaskEditor: View {
 
             Button(action: saveTask) {
                 Text("Save Task")
-                    .font(.system(
-                        size: 13,
-                        weight: .semibold
-                    ))
+                    .font(.system(size: 13, weight: .semibold))
                     .padding(.horizontal, 18)
                     .padding(.vertical, 11)
                     .background(
@@ -880,10 +924,7 @@ struct TaskEditor: View {
 
     private func sectionLabel(_ text: String) -> some View {
         Text(text)
-            .font(.system(
-                size: 10,
-                weight: .semibold
-            ))
+            .font(.system(size: 10, weight: .semibold))
             .tracking(1.3)
             .foregroundStyle(Noir.muted)
     }
@@ -891,20 +932,26 @@ struct TaskEditor: View {
     private func loadTask() {
         if let task {
             title = task.title
+            taskType = task.taskType
+
             start = task.start
             end = task.end
             colorHex = task.colorHex
+
             selectedTagID = task.tagID
             selectedSubtagID = task.subtagID
+
             notes = task.notes
             subtasks = task.subtasks
+
             repeatsWeekly = task.repeatsWeekly
             repeatDays = task.repeatDays
 
             isParentTask = task.isParentTask
             selectedParentID = task.parentTaskID
-
         } else {
+            taskType = .planning
+
             let beginning = Calendar.current.startOfDay(
                 for: initialDate
             )
@@ -952,6 +999,7 @@ struct TaskEditor: View {
             subtasks: subtasks,
             tagID: selectedTagID,
             subtagID: selectedSubtagID,
+            taskType: taskType,
             repeatsWeekly: repeatsWeekly,
             repeatDays: repeatsWeekly ? repeatDays : [],
             completedOccurrences:
