@@ -111,8 +111,12 @@ struct MonthCell: View {
                             .frame(width: 5, height: 5)
 
                         Text(task.title)
-                            .font(.system(size: 10))
+                            .font(.system(
+                                size: 10,
+                                weight: task.isMarked ? .bold : .regular
+                            ))
                             .lineLimit(1)
+                        
 
                         Spacer(minLength: 0)
                     }

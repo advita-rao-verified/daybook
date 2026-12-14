@@ -227,8 +227,7 @@ struct PositionedTask: View {
                             Text(task.title)
                                 .font(.system(
                                     size: 12,
-                                    weight: .semibold
-                                ))
+                                    weight: task.isMarked ? .bold : .medium                                ))
                                 .foregroundStyle(Noir.pale)
                                 .lineLimit(2)
 
