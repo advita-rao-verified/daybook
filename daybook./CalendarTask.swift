@@ -9,45 +9,71 @@
 
 import SwiftUI
 
+// MARK: - Subtask
+
 struct Subtask: Identifiable, Codable, Equatable {
     var id = UUID()
     var title: String
     var isDone = false
 }
 
+// MARK: - Task Type
+
+enum CalendarTaskType: String, Codable, CaseIterable {
+    case planning = "Planning"
+    case mark = "Mark"
+}
+
+// MARK: - Calendar Task
+
 struct CalendarTask: Identifiable, Codable {
+
     var id = UUID()
     var title: String
     var start: Date
     var end: Date
     var colorHex: String
+
     var notes: String = ""
     var subtasks: [Subtask] = []
+
+    // MARK: - Planning / Mark
+
+    var taskType: CalendarTaskType = .planning
+
+    var isMarked: Bool {
+        taskType == .mark
+    }
+
     // MARK: - Parent / Child Calendar Blocks
 
     var parentTaskID: UUID? = nil
-
     var isParentTask: Bool = false
+
     // MARK: - Tag Organization
-    
+
     var tagID: UUID? = nil
     var subtagID: UUID? = nil
 
     // MARK: - Weekly Recurrence
 
     // Sunday = 1, Monday = 2, ... Saturday = 7
+
     var repeatsWeekly: Bool = false
     var repeatDays: Set<Int> = []
 
     // Date represented by this calendar occurrence.
     // Nil for the original saved recurring series.
+
     var occurrenceDate: Date? = nil
 
     // Tracks completed subtasks independently for each date.
+
     var completedOccurrences: [String: Set<UUID>] = [:]
 
     // Dates removed from the repeating series.
     // Format: yyyy-MM-dd
+
     var excludedDates: Set<String> = []
 
     // MARK: - Display Properties
@@ -79,6 +105,7 @@ struct CalendarTask: Identifiable, Codable {
         case colorHex
         case notes
         case subtasks
+        case taskType
         case repeatsWeekly
         case repeatDays
         case occurrenceDate
@@ -100,12 +127,12 @@ struct CalendarTask: Identifiable, Codable {
         subtasks: [Subtask] = [],
         tagID: UUID? = nil,
         subtagID: UUID? = nil,
+        taskType: CalendarTaskType = .planning,
         repeatsWeekly: Bool = false,
         repeatDays: Set<Int> = [],
         occurrenceDate: Date? = nil,
         completedOccurrences: [String: Set<UUID>] = [:],
         excludedDates: Set<String> = []
-        
     ) {
         self.id = id
         self.title = title
@@ -116,11 +143,10 @@ struct CalendarTask: Identifiable, Codable {
         self.subtasks = subtasks
         self.tagID = tagID
         self.subtagID = subtagID
-
+        self.taskType = taskType
         self.repeatsWeekly = repeatsWeekly
         self.repeatDays = repeatDays
         self.occurrenceDate = occurrenceDate
-
         self.completedOccurrences = completedOccurrences
         self.excludedDates = excludedDates
     }
@@ -128,10 +154,10 @@ struct CalendarTask: Identifiable, Codable {
     // MARK: - Decoder
 
     init(from decoder: Decoder) throws {
-        
         let container = try decoder.container(
             keyedBy: CodingKeys.self
         )
+
         parentTaskID = try container.decodeIfPresent(
             UUID.self,
             forKey: .parentTaskID
@@ -177,7 +203,13 @@ struct CalendarTask: Identifiable, Codable {
             forKey: .subtasks
         ) ?? []
 
-        // Older saved tasks won't contain recurrence data.
+        // Older tasks default to Planning.
+
+        taskType = try container.decodeIfPresent(
+            CalendarTaskType.self,
+            forKey: .taskType
+        ) ?? .planning
+
         repeatsWeekly = try container.decodeIfPresent(
             Bool.self,
             forKey: .repeatsWeekly
@@ -202,6 +234,7 @@ struct CalendarTask: Identifiable, Codable {
             Set<String>.self,
             forKey: .excludedDates
         ) ?? []
+
         tagID = try container.decodeIfPresent(
             UUID.self,
             forKey: .tagID
@@ -212,6 +245,4 @@ struct CalendarTask: Identifiable, Codable {
             forKey: .subtagID
         )
     }
-    
 }
-
