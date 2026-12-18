@@ -6,8 +6,13 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		8FE95B3A30D5D49D00CE4EC2 /* Untitled.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE95B3930D5D49A00CE4EC2 /* Untitled.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		8F8409843091A451001566A9 /* daybook..app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = daybook..app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8FE95B3930D5D49A00CE4EC2 /* Untitled.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Untitled.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -30,6 +35,7 @@
 		8F84097B3091A451001566A9 = {
 			isa = PBXGroup;
 			children = (
+				8FE95B3930D5D49A00CE4EC2 /* Untitled.swift */,
 				8F8409863091A451001566A9 /* daybook. */,
 				8F8409853091A451001566A9 /* Products */,
 			);
@@ -110,6 +116,7 @@
 		8F8409803091A451001566A9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
+				8FE95B3A30D5D49D00CE4EC2 /* Untitled.swift in Sources */,
 			);
 		};
 /* End PBXSourcesBuildPhase section */

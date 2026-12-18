@@ -12,6 +12,7 @@ enum DaybookSection: String, CaseIterable, Identifiable {
     case calendar = "Calendar"
     case tags = "Tags"
     case insights = "Insights"
+    case contentStudio = "Content Studio"
     case customization = "Customization"
     case settings = "Settings"
     case dashboard
@@ -21,6 +22,7 @@ enum DaybookSection: String, CaseIterable, Identifiable {
     var icon: String {
         switch self {
         case .calendar: return "calendar"
+        case .contentStudio: return "clapperboard"
         case .dashboard:
             return "square.grid.2x2.fill"
         case .tags: return "tag"
