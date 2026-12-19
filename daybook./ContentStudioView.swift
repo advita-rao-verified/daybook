@@ -16,6 +16,7 @@ struct ContentStudioView: View {
     @State private var editingAccount: CreatorAccount?
     @State private var showingNewAccount = false
     @State private var showingNewPost = false
+    @State private var newPostDate: Date?
     @State private var editingPost: ContentPost?
     @State private var accountToDelete: CreatorAccount?
 
@@ -55,10 +56,21 @@ struct ContentStudioView: View {
                     )
                 } else {
                     overviewCards
+
+                    ContentCalendarView(
+                        posts: accountPosts,
+                        onSelectDate: { date in
+                            newPostDate = date
+                            showingNewPost = true
+                        },
+                        onSelectPost: { post in
+                            editingPost = post
+                        }
+                    )
+
                     upcomingSection
                     allPostsSection
-                }
-            }
+                }            }
             .padding(30)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -100,13 +112,27 @@ struct ContentStudioView: View {
                 onCancel: { editingAccount = nil }
             )
         }
-        .sheet(isPresented: $showingNewPost) {
+        .sheet(isPresented: $showingNewPost, onDismiss: {
+            newPostDate = nil
+        }) {
             if let account = selectedAccount {
                 ContentStudioPostEditor(
                     post: ContentPost(
                         account: account.id.uuidString,
-                        platform: account.platform
+                        platform: account.platform,
+                        publishDate: newPostDate ?? Date(),
+                        hasPublishDate: newPostDate != nil
                     ),
+                    onSave: { post in
+                        postStore.save(post)
+                        showingNewPost = false
+                    },
+                    onCancel: {
+                        showingNewPost = false
+                    }
+                )
+            }
+        }
                     onSave: {
                         postStore.save($0)
                         showingNewPost = false
