@@ -25,16 +25,41 @@ extension Color {
     }
 }
 
+@MainActor
 enum Noir {
-    static let background = Color(hex: "#101013")
-    static let surface = Color(hex: "#19191E")
-    static let field = Color(hex: "#242027")
-    static let grid = Color(hex: "#303036")
-    static let muted = Color(hex: "#A99BA0")
-    static let accent = Color(hex: "#B95760")
-    static let pale = Color(hex: "#F4E9EC")
-}
 
+    private static var theme: DaybookTheme {
+        DaybookThemeStore.shared.currentTheme
+    }
+
+    static var background: Color {
+        Color(hex: theme.background)
+    }
+
+    static var surface: Color {
+        Color(hex: theme.surface)
+    }
+
+    static var field: Color {
+        Color(hex: theme.field)
+    }
+
+    static var grid: Color {
+        Color(hex: theme.grid)
+    }
+
+    static var muted: Color {
+        Color(hex: theme.muted)
+    }
+
+    static var accent: Color {
+        Color(hex: theme.accent)
+    }
+
+    static var pale: Color {
+        Color(hex: theme.pale)
+    }
+}
 struct TaskShade: Identifiable {
     let name: String
     let hex: String
