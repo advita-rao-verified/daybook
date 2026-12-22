@@ -11,6 +11,8 @@ import SwiftUI
 struct DaybookView: View {
     @ObservedObject private var themeStore =
         DaybookThemeStore.shared
+    @ObservedObject private var typographyStore =
+        DaybookTypographyStore.shared
 
     // MARK: - Stores
 
@@ -109,6 +111,7 @@ struct DaybookView: View {
         .preferredColorScheme(
             themeStore.currentTheme.isDark ? .dark : .light
         )
+        .font(typographyStore.settings.bodyFont)
 
         // MARK: - Task Editor
 
