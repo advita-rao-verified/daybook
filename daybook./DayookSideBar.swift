@@ -33,6 +33,8 @@ enum DaybookSection: String, CaseIterable, Identifiable {
 }
 
 struct DaybookSidebar: View {
+    @ObservedObject private var themeStore =
+        DaybookThemeStore.shared
 
     @Binding var selectedSection: DaybookSection
     @Binding var isExpanded: Bool
