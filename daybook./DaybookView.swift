@@ -9,6 +9,8 @@
 import SwiftUI
 
 struct DaybookView: View {
+    @ObservedObject private var themeStore =
+        DaybookThemeStore.shared
 
     // MARK: - Stores
 
@@ -95,8 +97,18 @@ struct DaybookView: View {
                 maxHeight: .infinity
             )
         }
-        .background(Noir.background)
-        .foregroundStyle(Noir.pale)
+        .background(
+            Color(hex: themeStore.currentTheme.background)
+        )
+        .foregroundStyle(
+            Color(hex: themeStore.currentTheme.pale)
+        )
+        .tint(
+            Color(hex: themeStore.currentTheme.accent)
+        )
+        .preferredColorScheme(
+            themeStore.currentTheme.isDark ? .dark : .light
+        )
 
         // MARK: - Task Editor
 
