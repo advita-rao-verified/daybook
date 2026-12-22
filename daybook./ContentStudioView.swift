@@ -133,14 +133,7 @@ struct ContentStudioView: View {
                 )
             }
         }
-                    onSave: {
-                        postStore.save($0)
-                        showingNewPost = false
-                    },
-                    onCancel: { showingNewPost = false }
-                )
-            }
-        }
+
         .sheet(item: $editingPost) { post in
             ContentStudioPostEditor(
                 post: post,
@@ -215,6 +208,25 @@ struct ContentStudioView: View {
             }
             .buttonStyle(.plain)
             .disabled(selectedAccount == nil)
+            
+            
+            Button {
+                CreatorNotesWindow.shared.show()
+            } label: {
+                HStack(spacing: 7) {
+                    Image(systemName: "square.and.pencil")
+
+                    Text("Notes")
+                }
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .background(Color(hex: "#96334E"))
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+            }
+            .buttonStyle(.plain)
+
         }
     }
 
