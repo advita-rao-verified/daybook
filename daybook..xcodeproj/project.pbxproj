@@ -11,11 +11,17 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		8F0FD4D030D7A30200B40096 /* DaybookMobile.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DaybookMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F8409843091A451001566A9 /* daybook..app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = daybook..app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8FE95B3930D5D49A00CE4EC2 /* Untitled.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Untitled.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		8F0FD4D130D7A30200B40096 /* DaybookMobile */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DaybookMobile;
+			sourceTree = "<group>";
+		};
 		8F8409863091A451001566A9 /* daybook. */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = daybook.;
@@ -24,6 +30,11 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		8F0FD4CD30D7A30200B40096 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 		8F8409813091A451001566A9 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
@@ -37,6 +48,7 @@
 			children = (
 				8FE95B3930D5D49A00CE4EC2 /* Untitled.swift */,
 				8F8409863091A451001566A9 /* daybook. */,
+				8F0FD4D130D7A30200B40096 /* DaybookMobile */,
 				8F8409853091A451001566A9 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -45,6 +57,7 @@
 			isa = PBXGroup;
 			children = (
 				8F8409843091A451001566A9 /* daybook..app */,
+				8F0FD4D030D7A30200B40096 /* DaybookMobile.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -52,6 +65,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		8F0FD4CF30D7A30200B40096 /* DaybookMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F0FD4DA30D7A30300B40096 /* Build configuration list for PBXNativeTarget "DaybookMobile" */;
+			buildPhases = (
+				8F0FD4CC30D7A30200B40096 /* Sources */,
+				8F0FD4CD30D7A30200B40096 /* Frameworks */,
+				8F0FD4CE30D7A30200B40096 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				8F0FD4D130D7A30200B40096 /* DaybookMobile */,
+			);
+			name = DaybookMobile;
+			productName = DaybookMobile;
+			productReference = 8F0FD4D030D7A30200B40096 /* DaybookMobile.app */;
+			productType = "com.apple.product-type.application";
+		};
 		8F8409833091A451001566A9 /* daybook. */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8F84098F3091A451001566A9 /* Build configuration list for PBXNativeTarget "daybook." */;
@@ -77,9 +108,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2710;
+				LastSwiftUpdateCheck = 2730;
 				LastUpgradeCheck = 2710;
 				TargetAttributes = {
+					8F0FD4CF30D7A30200B40096 = {
+						CreatedOnToolsVersion = 27.3;
+					};
 					8F8409833091A451001566A9 = {
 						CreatedOnToolsVersion = 27.1;
 					};
@@ -100,11 +134,17 @@
 			projectRoot = "";
 			targets = (
 				8F8409833091A451001566A9 /* daybook. */,
+				8F0FD4CF30D7A30200B40096 /* DaybookMobile */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		8F0FD4CE30D7A30200B40096 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
 		8F8409823091A451001566A9 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
@@ -113,6 +153,11 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		8F0FD4CC30D7A30200B40096 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 		8F8409803091A451001566A9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
@@ -122,6 +167,75 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
+		8F0FD4D830D7A30300B40096 /* Debug configuration for PBXNativeTarget "DaybookMobile" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z24JHLLCJ6;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.advita-rao.DaybookMobile";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8F0FD4D930D7A30300B40096 /* Release configuration for PBXNativeTarget "DaybookMobile" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z24JHLLCJ6;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.advita-rao.DaybookMobile";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		8F84098D3091A451001566A9 /* Debug configuration for PBXProject "daybook." */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -327,6 +441,14 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		8F0FD4DA30D7A30300B40096 /* Build configuration list for PBXNativeTarget "DaybookMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F0FD4D830D7A30300B40096 /* Debug configuration for PBXNativeTarget "DaybookMobile" */,
+				8F0FD4D930D7A30300B40096 /* Release configuration for PBXNativeTarget "DaybookMobile" */,
+			);
+			defaultConfigurationName = Release;
+		};
 		8F84097F3091A451001566A9 /* Build configuration list for PBXProject "daybook." */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
