@@ -6,9 +6,17 @@
 //
 
 
+//
+//  DayookSideBar.swift
+//  daybook.
+//
+//  Created by Advita Rao on 11/20/26.
+//
+
 import SwiftUI
 
 enum DaybookSection: String, CaseIterable, Identifiable {
+
     case calendar = "Calendar"
     case tags = "Tags"
     case insights = "Insights"
@@ -21,20 +29,39 @@ enum DaybookSection: String, CaseIterable, Identifiable {
 
     var icon: String {
         switch self {
-        case .calendar: return "calendar"
-        case .contentStudio: return "play.rectangle.on.rectangle"        case .dashboard:
+        case .calendar:
+            return "calendar"
+        case .contentStudio:
+            return "play.rectangle.on.rectangle"
+        case .dashboard:
             return "square.grid.2x2.fill"
-        case .tags: return "tag"
-        case .insights: return "chart.bar.xaxis"
-        case .customization: return "paintpalette"
-        case .settings: return "gearshape"
+        case .tags:
+            return "tag"
+        case .insights:
+            return "chart.bar.xaxis"
+        case .customization:
+            return "paintpalette"
+        case .settings:
+            return "gearshape"
         }
     }
 }
 
 struct DaybookSidebar: View {
+
+    // MARK: - Appearance Stores
+
     @ObservedObject private var themeStore =
         DaybookThemeStore.shared
+
+    @ObservedObject private var typographyStore =
+        DaybookTypographyStore.shared
+
+    private var typography: DaybookTypography {
+        typographyStore.settings
+    }
+
+    // MARK: - Navigation
 
     @Binding var selectedSection: DaybookSection
     @Binding var isExpanded: Bool
@@ -42,29 +69,34 @@ struct DaybookSidebar: View {
     private let expandedWidth: CGFloat = 220
     private let collapsedWidth: CGFloat = 62
 
+    // MARK: - Main View
+
     var body: some View {
+
         VStack(alignment: .leading, spacing: 0) {
 
             HStack(spacing: 10) {
+
                 if isExpanded {
+
                     Text("noir.")
-                        .font(.system(
-                            size: 23,
-                            weight: .semibold,
-                            design: .rounded
-                        ))
+                        .font(typography.heading(size: 23))
+                        .tracking(CGFloat(typography.letterSpacing))
                         .foregroundStyle(Noir.pale)
 
                     Spacer(minLength: 0)
                 }
 
                 Button {
+
                     withAnimation(
                         .easeInOut(duration: 0.22)
                     ) {
                         isExpanded.toggle()
                     }
+
                 } label: {
+
                     Image(
                         systemName: isExpanded
                         ? "sidebar.left"
@@ -94,7 +126,9 @@ struct DaybookSidebar: View {
                 .padding(.horizontal, 12)
 
             VStack(spacing: 7) {
+
                 ForEach(DaybookSection.allCases) { section in
+
                     sidebarButton(for: section)
                 }
             }
@@ -104,12 +138,17 @@ struct DaybookSidebar: View {
             Spacer(minLength: 0)
 
             if isExpanded {
+
                 Text("DAYBOOK")
-                    .font(.system(
-                        size: 10,
-                        weight: .medium
-                    ))
-                    .tracking(2)
+                    .font(
+                        typography.font(
+                            size: 10,
+                            weight: .medium
+                        )
+                    )
+                    .tracking(
+                        2 + CGFloat(typography.letterSpacing)
+                    )
                     .foregroundStyle(Noir.muted)
                     .padding(.leading, 22)
                     .padding(.bottom, 18)
@@ -123,11 +162,14 @@ struct DaybookSidebar: View {
         .frame(maxHeight: .infinity)
         .background(Noir.surface)
         .overlay(alignment: .trailing) {
+
             Rectangle()
                 .fill(Noir.grid)
                 .frame(width: 1)
         }
     }
+
+    // MARK: - Sidebar Navigation Button
 
     private func sidebarButton(
         for section: DaybookSection
@@ -136,9 +178,13 @@ struct DaybookSidebar: View {
         let isSelected = selectedSection == section
 
         return Button {
+
             selectedSection = section
+
         } label: {
+
             HStack(spacing: 13) {
+
                 Image(systemName: section.icon)
                     .font(.system(
                         size: 17,
@@ -147,13 +193,21 @@ struct DaybookSidebar: View {
                     .frame(width: 22)
 
                 if isExpanded {
+
                     Text(section.rawValue)
-                        .font(.system(
-                            size: 13,
-                            weight: isSelected
-                            ? .semibold
-                            : .medium
-                        ))
+                        .font(
+                            typography.font(
+                                size: CGFloat(typography.textSize),
+                                weight: isSelected
+                                ? .semibold
+                                : .medium
+                            )
+                        )
+                        .tracking(
+                            CGFloat(typography.letterSpacing)
+                        )
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.65)
 
                     Spacer(minLength: 0)
                 }
@@ -172,7 +226,9 @@ struct DaybookSidebar: View {
             .frame(height: 43)
             .padding(.horizontal, isExpanded ? 12 : 0)
             .background {
+
                 if isSelected {
+
                     RoundedRectangle(
                         cornerRadius: 10
                     )
