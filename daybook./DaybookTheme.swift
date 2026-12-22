@@ -6,6 +6,13 @@
 //
 
 
+//
+//  DaybookTheme.swift
+//  daybook.
+//
+//  Created by Advita Rao on 12/21/26.
+//
+
 import SwiftUI
 
 struct DaybookTheme: Identifiable, Codable, Equatable {
@@ -25,6 +32,8 @@ struct DaybookTheme: Identifiable, Codable, Equatable {
 }
 
 extension DaybookTheme {
+
+    // MARK: - Original Themes
 
     static let noir = DaybookTheme(
         id: "noir",
@@ -111,6 +120,134 @@ extension DaybookTheme {
         isDark: false
     )
 
+    // MARK: - Extended Themes
+
+    static let obsidian = DaybookTheme(
+        id: "obsidian",
+        name: "Obsidian",
+        background: "#09090B",
+        surface: "#18181B",
+        field: "#27272A",
+        grid: "#343438",
+        muted: "#929298",
+        accent: "#A1A1AA",
+        pale: "#FAFAFA"
+    )
+
+    static let bordeaux = DaybookTheme(
+        id: "bordeaux",
+        name: "Bordeaux",
+        background: "#200D15",
+        surface: "#341520",
+        field: "#492332",
+        grid: "#593040",
+        muted: "#BA8C9E",
+        accent: "#A63D5C",
+        pale: "#F9DFE8"
+    )
+
+    static let rosewater = DaybookTheme(
+        id: "rosewater",
+        name: "Rosewater",
+        background: "#FFF1F3",
+        surface: "#F4DCE3",
+        field: "#EBC8D4",
+        grid: "#DAB5C2",
+        muted: "#896473",
+        accent: "#B95D80",
+        pale: "#593344",
+        isDark: false
+    )
+
+    static let mocha = DaybookTheme(
+        id: "mocha",
+        name: "Mocha",
+        background: "#211813",
+        surface: "#30231C",
+        field: "#49352A",
+        grid: "#594236",
+        muted: "#B49A88",
+        accent: "#C49A7C",
+        pale: "#F4E3D5"
+    )
+
+    static let ocean = DaybookTheme(
+        id: "ocean",
+        name: "Ocean",
+        background: "#091C23",
+        surface: "#122C35",
+        field: "#1C404A",
+        grid: "#29515D",
+        muted: "#88ADB6",
+        accent: "#4EA6B5",
+        pale: "#DDF5F7"
+    )
+
+    static let sage = DaybookTheme(
+        id: "sage",
+        name: "Sage",
+        background: "#EDF1E8",
+        surface: "#DCE5D6",
+        field: "#CBD8C2",
+        grid: "#BAC9B1",
+        muted: "#62735B",
+        accent: "#63835D",
+        pale: "#30452C",
+        isDark: false
+    )
+
+    static let amethyst = DaybookTheme(
+        id: "amethyst",
+        name: "Amethyst",
+        background: "#150D23",
+        surface: "#251638",
+        field: "#392451",
+        grid: "#493366",
+        muted: "#AF97C9",
+        accent: "#9D6CE0",
+        pale: "#EEE0FF"
+    )
+
+    static let peach = DaybookTheme(
+        id: "peach",
+        name: "Peach",
+        background: "#FFF3E9",
+        surface: "#F9E2D2",
+        field: "#EFCDB6",
+        grid: "#E1BCA4",
+        muted: "#936B54",
+        accent: "#C47651",
+        pale: "#633E30",
+        isDark: false
+    )
+
+    static let slate = DaybookTheme(
+        id: "slate",
+        name: "Slate",
+        background: "#141A21",
+        surface: "#202A35",
+        field: "#303D4D",
+        grid: "#405063",
+        muted: "#9AAABB",
+        accent: "#8CA4BF",
+        pale: "#E4EDF7"
+    )
+
+    static let champagne = DaybookTheme(
+        id: "champagne",
+        name: "Champagne",
+        background: "#F8F4EB",
+        surface: "#EDE5D5",
+        field: "#E2D5BC",
+        grid: "#D0C2A5",
+        muted: "#807359",
+        accent: "#A58A50",
+        pale: "#51452F",
+        isDark: false
+    )
+
+    // MARK: - All Available Themes
+
     static let presets: [DaybookTheme] = [
         .noir,
         .cherry,
@@ -118,6 +255,16 @@ extension DaybookTheme {
         .matcha,
         .lavender,
         .espresso,
-        .ivory
+        .ivory,
+        .obsidian,
+        .bordeaux,
+        .rosewater,
+        .mocha,
+        .ocean,
+        .sage,
+        .amethyst,
+        .peach,
+        .slate,
+        .champagne
     ]
 }
