@@ -84,7 +84,8 @@ struct DaybookView: View {
                     )
                 } else if selectedSection == .contentStudio {
                     ContentStudioView()
-
+                } else if selectedSection == .customization {
+                    CustomizationView()
                 } else {
                     placeholderContent
                 }
