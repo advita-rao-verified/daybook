@@ -21,6 +21,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				CalendarTask.swift,
+				TaskStore.swift,
 			);
 			target = 8F0FD4CF30D7A30200B40096 /* DaybookMobile */;
 		};
