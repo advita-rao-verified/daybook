@@ -16,6 +16,16 @@
 		8FE95B3930D5D49A00CE4EC2 /* Untitled.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Untitled.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		8FBFEE6830E0F52100AFB1E7 /* Exceptions for "daybook." folder in "DaybookMobile" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				CalendarTask.swift,
+			);
+			target = 8F0FD4CF30D7A30200B40096 /* DaybookMobile */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		8F0FD4D130D7A30200B40096 /* DaybookMobile */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -24,6 +34,9 @@
 		};
 		8F8409863091A451001566A9 /* daybook. */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8FBFEE6830E0F52100AFB1E7 /* Exceptions for "daybook." folder in "DaybookMobile" target */,
+			);
 			path = daybook.;
 			sourceTree = "<group>";
 		};
