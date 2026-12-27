@@ -9,6 +9,7 @@ import SwiftUI
 struct ContentView: View {
 
     @State private var selectedTab = 0
+    @StateObject private var taskStore = TaskStore()
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -58,6 +59,7 @@ struct ContentView: View {
         }
         .tint(MobileColors.accent)
         .preferredColorScheme(.dark)
+        .environmentObject(taskStore)
     }
 
     private func placeholderScreen(
