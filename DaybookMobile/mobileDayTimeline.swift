@@ -10,6 +10,7 @@ import SwiftUI
 struct MobileDayTimeline: View {
 
     @EnvironmentObject private var taskStore: TaskStore
+    @State private var selectedTask: CalendarTask? = nil
 
     let selectedDate: Date
 
@@ -22,6 +23,8 @@ struct MobileDayTimeline: View {
     private var dailyTasks: [CalendarTask] {
         taskStore.tasks(on: selectedDate)
     }
+
+    // MARK: - Body
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -56,6 +59,11 @@ struct MobileDayTimeline: View {
                 proxy.scrollTo(7, anchor: .top)
             }
         }
+        .sheet(item: $selectedTask) { task in
+            MobileTaskDetail(task: task)
+                .environmentObject(taskStore)
+                .presentationDragIndicator(.visible)
+        }
     }
 
     // MARK: - Task Layer
@@ -88,13 +96,21 @@ struct MobileDayTimeline: View {
 
                 if height > 0 {
 
-                    MobileTaskCard(
-                        task: task,
-                        height: height
-                    )
-                    .frame(
-                        width: max(0, columnWidth - 3)
-                    )
+                    Button {
+                        selectedTask = task
+                    } label: {
+
+                        MobileTaskCard(
+                            task: task,
+                            height: height
+                        )
+                        .frame(
+                            width: max(0, columnWidth - 3)
+                        )
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(task.title)
                     .offset(
                         x: xPosition,
                         y: start + topPadding
@@ -259,4 +275,3 @@ struct MobileDayTimeline: View {
         .background(MobileColors.background)
         .preferredColorScheme(.dark)
 }
-
