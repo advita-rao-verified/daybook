@@ -63,25 +63,40 @@ struct MobileDayTimeline: View {
     private var taskLayer: some View {
         GeometryReader { geometry in
 
-            ForEach(dailyTasks) { task in
+            let positionedTasks = MobileTaskLayout.position(
+                dailyTasks
+            )
+
+            let availableWidth = max(
+                0,
+                geometry.size.width - gutterWidth - 4
+            )
+
+            ForEach(positionedTasks) { item in
+
+                let task = item.task
 
                 let start = startPosition(for: task)
                 let end = endPosition(for: task)
                 let height = max(0, end - start)
 
+                let columnWidth = availableWidth /
+                    CGFloat(item.columnCount)
+
+                let xPosition = gutterWidth + 2 +
+                    CGFloat(item.column) * columnWidth
+
                 if height > 0 {
+
                     MobileTaskCard(
                         task: task,
                         height: height
                     )
                     .frame(
-                        width: max(
-                            0,
-                            geometry.size.width - gutterWidth - 4
-                        )
+                        width: max(0, columnWidth - 3)
                     )
                     .offset(
-                        x: gutterWidth + 2,
+                        x: xPosition,
                         y: start + topPadding
                     )
                 }
