@@ -9,15 +9,21 @@ import SwiftUI
 
 struct MobileDayTimeline: View {
 
+    @EnvironmentObject private var taskStore: TaskStore
+
     let selectedDate: Date
 
     private let hourHeight: CGFloat = 76
     private let gutterWidth: CGFloat = 52
+    private let topPadding: CGFloat = 12
 
     private let calendar = Calendar.current
 
-    var body: some View {
+    private var dailyTasks: [CalendarTask] {
+        taskStore.tasks(on: selectedDate)
+    }
 
+    var body: some View {
         ScrollViewReader { proxy in
 
             ScrollView(.vertical, showsIndicators: false) {
@@ -26,7 +32,11 @@ struct MobileDayTimeline: View {
 
                     hourGrid
 
-                    TimelineView(.periodic(from: .now, by: 30)) { context in
+                    taskLayer
+
+                    TimelineView(
+                        .periodic(from: .now, by: 30)
+                    ) { context in
 
                         if calendar.isDate(
                             selectedDate,
@@ -37,7 +47,10 @@ struct MobileDayTimeline: View {
                     }
                     .allowsHitTesting(false)
                 }
-                .frame(height: hourHeight * 24 + 24)
+                .frame(
+                    height: hourHeight * 24 + topPadding * 2,
+                    alignment: .topLeading
+                )
             }
             .onAppear {
                 proxy.scrollTo(7, anchor: .top)
@@ -45,10 +58,99 @@ struct MobileDayTimeline: View {
         }
     }
 
+    // MARK: - Task Layer
+
+    private var taskLayer: some View {
+        GeometryReader { geometry in
+
+            ForEach(dailyTasks) { task in
+
+                let start = startPosition(for: task)
+                let end = endPosition(for: task)
+                let height = max(0, end - start)
+
+                if height > 0 {
+                    MobileTaskCard(
+                        task: task,
+                        height: height
+                    )
+                    .frame(
+                        width: max(
+                            0,
+                            geometry.size.width - gutterWidth - 4
+                        )
+                    )
+                    .offset(
+                        x: gutterWidth + 2,
+                        y: start + topPadding
+                    )
+                }
+            }
+        }
+    }
+
+    // MARK: - Task Positioning
+
+    private func startPosition(
+        for task: CalendarTask
+    ) -> CGFloat {
+
+        let beginning = calendar.startOfDay(
+            for: selectedDate
+        )
+
+        if task.start <= beginning {
+            return 0
+        }
+
+        return min(
+            hourHeight * 24,
+            timePosition(for: task.start)
+        )
+    }
+
+    private func endPosition(
+        for task: CalendarTask
+    ) -> CGFloat {
+
+        let beginning = calendar.startOfDay(
+            for: selectedDate
+        )
+
+        let ending = calendar.date(
+            byAdding: .day,
+            value: 1,
+            to: beginning
+        ) ?? beginning
+
+        if task.end >= ending {
+            return hourHeight * 24
+        }
+
+        return timePosition(for: task.end)
+    }
+
+    private func timePosition(
+        for date: Date
+    ) -> CGFloat {
+
+        let components = calendar.dateComponents(
+            [.hour, .minute, .second],
+            from: date
+        )
+
+        let hours = CGFloat(components.hour ?? 0)
+        let minutes = CGFloat(components.minute ?? 0)
+        let seconds = CGFloat(components.second ?? 0)
+
+        return (
+            hours + minutes / 60 + seconds / 3600
+        ) * hourHeight
+    }
+
     // MARK: - Hour Grid
 
     private var hourGrid: some View {
-
         VStack(spacing: 0) {
 
             ForEach(0..<24, id: \.self) { hour in
@@ -83,36 +185,29 @@ struct MobileDayTimeline: View {
                 .id(hour)
             }
         }
-        .padding(.top, 12)
+        .padding(.top, topPadding)
     }
 
     // MARK: - Current Time Indicator
 
-    private func currentTimeLine(at date: Date) -> some View {
+    private func currentTimeLine(
+        at date: Date
+    ) -> some View {
 
-        let components = calendar.dateComponents(
-            [.hour, .minute],
-            from: date
-        )
+        HStack(spacing: 0) {
 
-        let hour = CGFloat(components.hour ?? 0)
-        let minute = CGFloat(components.minute ?? 0)
-
-        let position =
-            (hour + minute / 60) * hourHeight
-
-        return HStack(spacing: 0) {
-
-            Text(date.formatted(.dateTime.hour().minute()))
-                .font(.system(size: 9, weight: .semibold))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 4)
-                .padding(.vertical, 4)
-                .background(
-                    MobileColors.accent,
-                    in: RoundedRectangle(cornerRadius: 4)
-                )
-                .frame(width: gutterWidth)
+            Text(
+                date.formatted(.dateTime.hour().minute())
+            )
+            .font(.system(size: 9, weight: .semibold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 4)
+            .padding(.vertical, 4)
+            .background(
+                MobileColors.accent,
+                in: RoundedRectangle(cornerRadius: 4)
+            )
+            .frame(width: gutterWidth)
 
             Circle()
                 .fill(MobileColors.accent)
@@ -123,10 +218,12 @@ struct MobileDayTimeline: View {
                 .frame(height: 1.5)
         }
         .frame(height: 20)
-        .offset(y: position + 2)
+        .offset(
+            y: timePosition(for: date) + topPadding - 10
+        )
     }
 
-    // MARK: - Hour Formatting
+    // MARK: - Hour Labels
 
     private func hourLabel(_ hour: Int) -> String {
 
@@ -142,6 +239,7 @@ struct MobileDayTimeline: View {
 
 #Preview {
     MobileDayTimeline(selectedDate: Date())
+        .environmentObject(TaskStore())
         .padding()
         .background(MobileColors.background)
         .preferredColorScheme(.dark)
