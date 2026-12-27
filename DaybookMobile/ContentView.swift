@@ -22,11 +22,9 @@ struct ContentView: View {
             }
             .tag(0)
 
-            placeholderScreen(
-                title: "Calendar",
-                subtitle: "Make time for what matters."
-            )
-            .tabItem {
+            MobileCalendarView()
+                .toolbarBackground(MobileColors.surface, for: .tabBar)
+                .toolbarBackground(.visible, for: .tabBar)            .tabItem {
                 Label("Calendar", systemImage: "calendar")
             }
             .tag(1)
